@@ -4,7 +4,6 @@ const liens = [
   ['agence', 'Accueil', '/images/hero.jpg'],
   ['marques', 'Pour les marques', '/images/shooting-mannequin.jpg'],
   ['candidature', 'Devenir mannequin', '/images/rejoindre-knz.jpg'],
-  ['admin', 'Administration', '/images/studio-luxe.jpg'],
 ]
 
 export default function Entete({ page, naviguer }) {
@@ -69,7 +68,7 @@ export default function Entete({ page, naviguer }) {
     <header className={`entete ${surImage ? 'entete--sur-image' : ''} ${defile ? 'entete--defile' : ''} ${menuOuvert ? 'entete--menu' : ''}`}>
       <div className="entete-barre">
         <a
-          href="#/"
+          href="/"
           className="entete-logo"
           onClick={(event) => { event.preventDefault(); aller('agence') }}
           aria-label="KNZ Models — Accueil"
@@ -78,10 +77,10 @@ export default function Entete({ page, naviguer }) {
         </a>
 
         <nav className="entete-liens" aria-label="Navigation principale">
-          {liens.slice(0, 3).map(([destination, titre]) => (
+          {liens.map(([destination, titre]) => (
             <a
               key={destination}
-              href={destination === 'agence' ? '#/' : `#/${destination}`}
+              href={destination === 'agence' ? '/' : `/#/${destination}`}
               aria-current={page === destination ? 'page' : undefined}
               onClick={(event) => { event.preventDefault(); aller(destination) }}
             >
@@ -123,9 +122,8 @@ export default function Entete({ page, naviguer }) {
             {liens.map(([destination, titre], index) => (
               <li key={destination} style={{ '--rang': index }}>
                 <a
-                  href={destination === 'agence' ? '#/' : `#/${destination}`}
+                  href={destination === 'agence' ? '/' : `/#/${destination}`}
                   aria-current={page === destination ? 'page' : undefined}
-                  className={destination === 'admin' ? 'menu-plein-discret' : ''}
                   onPointerEnter={() => setApercu(index)}
                   onFocus={() => setApercu(index)}
                   onClick={(event) => { event.preventDefault(); aller(destination) }}

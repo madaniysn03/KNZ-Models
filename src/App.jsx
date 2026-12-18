@@ -23,6 +23,18 @@ export default function App() {
 
   useEffect(() => {
     document.title = PAGES[page]
+    // La page d’administration ne doit pas être indexée par les moteurs de recherche.
+    let robots = document.querySelector('meta[name="robots"]')
+    if (page === 'admin') {
+      if (!robots) {
+        robots = document.createElement('meta')
+        robots.name = 'robots'
+        document.head.append(robots)
+      }
+      robots.content = 'noindex, nofollow'
+    } else {
+      robots?.remove()
+    }
     if (premierRendu.current) {
       premierRendu.current = false
       return
@@ -61,7 +73,7 @@ export default function App() {
   }, [afficher])
 
   const naviguer = useCallback((destination) => {
-    const adresse = destination === 'agence' ? window.location.pathname : `#/${destination}`
+    const adresse = destination === 'agence' ? '/' : destination === 'admin' ? '/admin' : `/#/${destination}`
     if (destination !== page) window.history.pushState(null, '', adresse)
     afficher(destination)
   }, [afficher, page])

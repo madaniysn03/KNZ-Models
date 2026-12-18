@@ -52,8 +52,9 @@ Les variables sont dans `src/index.css`, les composants dans `src/App.css`.
 - En-tête minimal : logo, trois liens, « Casablanca, Maroc » et Menu.
 - L'en-tête est transparent et en blanc sur le film d'accueil, puis devient papier au défilement.
 - Le menu plein écran est un index numéroté en serif géante ; la photo associée change au survol.
-- « Administration » est discrète, dans le menu et le pied de page.
-- Les URL `#/marques`, `#/candidature` et `#/admin` font fonctionner le bouton retour et le partage de lien. Le titre de l'onglet suit la page.
+- L’administration n’apparaît nulle part dans la navigation ; elle s’ouvre uniquement via l’adresse `/admin`.
+- Les URL `#/marques` et `#/candidature` font fonctionner le bouton retour et le partage de lien. Le titre de l'onglet suit la page.
+- L'administration n'a **aucun lien** sur le site : on y accède uniquement en ajoutant `/admin` à l'adresse (page non indexée, `noindex`).
 
 **Accueil**
 1. Film plein écran, titre en quatre lignes en bas à gauche, introduction et appel à l'action à droite, barre de légendes en pied de section.

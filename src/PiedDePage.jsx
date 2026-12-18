@@ -4,7 +4,7 @@ import { mouvement } from './outils'
 export default function PiedDePage({ naviguer }) {
   function lien(destination, titre) {
     return (
-      <a href={destination === 'agence' ? '#/' : `#/${destination}`} onClick={(event) => { event.preventDefault(); naviguer(destination) }}>
+      <a href={destination === 'agence' ? '/' : `/#/${destination}`} onClick={(event) => { event.preventDefault(); naviguer(destination) }}>
         {titre}
       </a>
     )
@@ -49,7 +49,6 @@ export default function PiedDePage({ naviguer }) {
           {lien('agence', 'L’agence')}
           {lien('marques', 'Pour les marques')}
           {lien('candidature', 'Devenir mannequin')}
-          {lien('admin', 'Administration')}
         </nav>
 
         <div>
