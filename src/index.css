@@ -1,0 +1,139 @@
+/* ==========================================================================
+   KNZ MODELS — DESIGN SYSTEM
+   Direction : « la planche-contact ». Le studio blanc, l’encre, une seule
+   couleur de marque (le bordeaux historique de KNZ) utilisée avec parcimonie.
+   ========================================================================== */
+
+:root {
+  /* Couleurs */
+  --papier: #f3f0ea;          /* fond principal, blanc de studio chaud */
+  --papier-2: #e8e3d9;        /* fond secondaire (tarifs, sélections) */
+  --encre: #111110;           /* texte et sections sombres */
+  --encre-2: #3a3833;         /* texte courant secondaire (contraste AAA) */
+  --gris: #66625a;            /* métadonnées (contraste AA sur papier) */
+  --filet: rgb(17 17 16 / 0.16);
+  --filet-fort: rgb(17 17 16 / 0.7);
+  --papier-doux: rgb(243 240 234 / 0.68);  /* texte secondaire sur encre */
+  --filet-clair: rgb(243 240 234 / 0.22);
+  --bordeaux: #6e2337;        /* couleur héritée de la marque, accents seulement */
+  --succes: #2f5a35;
+
+  /* Typographie */
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --sans: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+
+  --t-mega: clamp(3.2rem, 10.5vw, 12rem);
+  --t-display: clamp(2.8rem, 7.6vw, 8.6rem);
+  --t-h2: clamp(2.5rem, 5.6vw, 6rem);
+  --t-h3: clamp(1.7rem, 2.8vw, 2.8rem);
+  --t-chapeau: clamp(1.2rem, 1.7vw, 1.55rem);
+  --t-corps: 1.0625rem;
+  --t-petit: 0.875rem;
+  --t-meta: 0.6875rem;
+
+  /* Espacement et grille */
+  --marge: clamp(20px, 4.4vw, 64px);
+  --gouttiere: clamp(14px, 1.8vw, 28px);
+  --section: clamp(96px, 13vw, 200px);
+  --entete-h: 72px;
+
+  /* Mouvement */
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);       /* sortie longue, « cinéma » */
+  --ease-doux: cubic-bezier(0.4, 0, 0.2, 1);
+  --duree: 0.9s;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html.menu-est-ouvert {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--sans);
+  font-size: var(--t-corps);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, p, figure, blockquote, dl, dd, ol, ul {
+  margin: 0;
+}
+
+ol, ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button,
+a,
+input,
+textarea,
+select,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--encre);
+  color: var(--papier);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
